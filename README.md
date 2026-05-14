@@ -429,6 +429,8 @@ Durante el entrenamiento debe registrar:
 
 Grafique las curvas de loss y accuracy mostrando el valor para train y validación.
 
+Se espera que se llegue a un accuracy de validación superior al 70%. Si no se alcanza ese valor, revise su modelo, sus hiperparámetros o su proceso de entrenamiento.
+
 ---
 
 ### 4. Ejemplos correctamente e incorrectamente clasificados
