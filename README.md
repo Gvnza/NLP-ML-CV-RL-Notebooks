@@ -137,9 +137,9 @@ gamma = 1
 tol = 1
 ```
 
-1. Grafique o imprima una tabla que muestre el valor óptimo de todos los estados.
-2. Grafique o imprima una tabla que muestre la política óptima de todos los estados.
-3. Responda brevemente:
+6. Grafique o imprima una tabla que muestre el valor óptimo de todos los estados.
+7. Grafique o imprima una tabla que muestre la política óptima de todos los estados.
+8. Responda brevemente:
 
    * ¿Cuál es la estrategia óptima si empezamos en El Rulero?
 
@@ -201,7 +201,7 @@ La representación del tablero usará el siguiente orden de posiciones:
    * Cantidad total de tableros.
    * Distribución de valores de `winrate`.
    * Cantidad de fichas por tablero.
-   * Cantidad de tableros con 0, 1, 2, ..., 16 fichas.
+   * Cantidad de tableros con 0, 1, 2, ..., 9 fichas.
 
 El dataset de test no debe usarse para tomar decisiones de modelado.
 
@@ -320,7 +320,7 @@ Informe las métricas finales en una tabla:
 
 Para el modelo final elegido, haga un gráfico de `true vs predicted` tanto para desarrollo como para test.
 
-Debe realizar dos gráficos separados o un gráfico con ambos conjuntos claramente diferenciados:
+Debe realizar dos gráficos separados:
 
 * Eje x: `winrate` real.
 * Eje y: `winrate` predicho por el modelo.
@@ -333,7 +333,7 @@ Incluya una recta de referencia `y = x`, que representa la predicción perfecta.
 
 Para el modelo final elegido, construya un gráfico de barras apiladas sobre el conjunto de test.
 
-El gráfico debe permitir visualizar, para tableros con 0, 1, 2, ..., 16 fichas, cómo se distribuyen las predicciones del modelo en tres categorías:
+El gráfico debe permitir visualizar, para tableros con 0, 1, 2, ..., 9 fichas, cómo se distribuyen las predicciones del modelo en tres categorías:
 
 * El winrate beneficia claramente al jugador X.
 * El winrate está parejo.
