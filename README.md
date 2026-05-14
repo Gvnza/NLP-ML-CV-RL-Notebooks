@@ -151,18 +151,20 @@ En este ejercicio trabajaremos con una versión reducida de **Hex 3x3**.
 
 La cátedra proporcionará dos datasets:
 
-* Un dataset de desarrollo.
-* Un dataset de test.
+- Un dataset de desarrollo.
+- Un dataset de test.
 
 Cada ejemplo del dataset corresponde a un tablero de Hex 3x3 parcialmente jugado. El tablero está representado en ASCII usando los siguientes símbolos:
 
-* `X`: celda ocupada por el jugador X.
-* `O`: celda ocupada por el jugador O.
-* `_`: celda vacía.
+- `X`: celda ocupada por el jugador X.
+- `O`: celda ocupada por el jugador O.
+- `_`: celda vacía.
 
 Además, cada tablero tiene asociado un número llamado `winrate`, obtenido mediante 1000 rollouts aleatorios desde esa posición. El `winrate` indica qué proporción de esas partidas fue ganada por uno de los jugadores.
 
 El objetivo es entrenar modelos de Machine Learning capaces de predecir el `winrate` de un tablero.
+
+Una parte importante de este ejercicio es respetar la separación entre **selección de modelo** y **evaluación final**. El dataset de test debe usarse una sola vez, al final, para evaluar el modelo elegido.
 
 ---
 
@@ -170,15 +172,13 @@ El objetivo es entrenar modelos de Machine Learning capaces de predecir el `winr
 
 Los archivos provistos tendrán la siguiente estructura:
 
-* `data/hex_development.csv`
-* `data/hex_test.csv`
-
-Estos son los únicos archivos necesarios para esta parte.
+- `hex_development.csv`
+- `hex_test.csv`
 
 Cada fila contiene:
 
-* Una representación del tablero.
-* Un valor numérico `winrate`.
+- Una representación del tablero.
+- Un valor numérico `winrate`.
 
 La representación del tablero usará el siguiente orden de posiciones:
 
@@ -196,18 +196,65 @@ La representación del tablero usará el siguiente orden de posiciones:
 
 1. Importe el dataset de desarrollo y el dataset de test.
 2. Muestre algunos tableros de ejemplo.
-3. Calcule y muestre:
+3. Calcule y muestre, usando el dataset de desarrollo:
 
    * Cantidad total de tableros.
    * Distribución de valores de `winrate`.
    * Cantidad de fichas por tablero.
-   * Cantidad de tableros con 0, 1, 2, ..., 9 fichas.
+   * Cantidad de tableros con 0, 1, 2, ..., 16 fichas.
+
+El dataset de test no debe usarse para tomar decisiones de modelado.
 
 ---
 
-### 2. Modelo base
+### 2. Representación base del tablero
 
-Entrene un modelo de regresión supervisada para predecir el `winrate`.
+Construya una representación numérica del tablero usando el estado ternario de cada celda.
+
+Por ejemplo, cada celda puede codificarse como:
+
+```python
+X -> 1
+O -> -1
+_ -> 0
+```
+El tablero 3x3 debe transformarse en un vector de 9 características.
+
+---
+
+### 3. Tres representaciones del problema
+
+Deberá comparar tres formas de representar los datos.
+
+#### Modelo 1: Tablero
+
+Use solamente las 16 características que representan el estado de las celdas del tablero.
+
+---
+
+#### Modelo 2: Tablero + cantidad de fichas
+
+Agregue, además del tablero, una nueva variable:
+
+```python
+cantidad_de_fichas
+```
+
+Esta variable indica cuántas celdas del tablero están ocupadas por `X` o por `O`.
+
+---
+
+#### Modelo 3: Tablero + feature inventada
+
+Agregue al tablero una feature diseñada por usted.
+
+Debe explicar brevemente qué representa la feature elegida y por qué podría ayudar a predecir el `winrate`.
+
+---
+
+### 4. Selección de modelo usando cross-validation
+
+Elija un algoritmo de regresión supervisada para predecir el `winrate`.
 
 Puede utilizar, por ejemplo:
 
@@ -218,69 +265,73 @@ Puede utilizar, por ejemplo:
 * Regresión lineal o Ridge.
 * Otro modelo visto en clase.
 
-Debe seguir buenas prácticas de entrenamiento y evaluación:
+Usando únicamente el dataset de desarrollo, compare las tres representaciones anteriores mediante **cross-validation**.
 
-1. Separar correctamente features y target.
-2. Entrenar usando el dataset de desarrollo.
-3. Si se realiza búsqueda de hiperparámetros, hacerla usando validación cruzada sobre el dataset de desarrollo.
-4. Evaluar finalmente sobre el dataset de test.
+Para cada representación, debe entrenar y evaluar el modelo usando la misma estrategia de validación cruzada. Por ejemplo:
 
-Informe métricas pertinentes para regresión, por ejemplo:
+```python
+KFold(n_splits=5, shuffle=True, random_state=42)
+```
+
+Debe informar métricas pertinentes para regresión, por ejemplo:
 
 * MAE.
 * MSE.
 * RMSE.
 * R².
 
----
+Presente una tabla como la siguiente, reportando media y desvío estándar de las métricas obtenidas en cross-validation:
 
-### 3. Agregado de feature: cantidad de fichas
+| Representación               | MAE CV | RMSE CV | R² CV |
+| ---------------------------- | -----: | ------: | ----: |
+| Tablero                      |        |         |       |
+| Tablero + cantidad de fichas |        |         |       |
+| Tablero + feature inventada  |        |         |       |
 
-Construya un segundo conjunto de features agregando, además del tablero, una nueva variable:
-
-```python
-cantidad_de_fichas
-```
-
-Esta variable indica cuántas celdas del tablero están ocupadas por `X` o por `O`.
-
-Entrene nuevamente el modelo y evalúe su desempeño.
+Puede agregar más columnas si lo considera necesario.
 
 ---
 
-### 4. Agregado de feature inventada
+### 5. Elección del modelo final
 
-Construya una tercera representación agregando una feature diseñada por usted.
+A partir de los resultados de cross-validation, elija **una sola representación** y **un solo modelo final**.
 
-Debe explicar brevemente qué representa la feature elegida y por qué podría ayudar a predecir el `winrate`.
-
-Entrene nuevamente el modelo y evalúe su desempeño.
 
 ---
 
-### 5. Comparación de modelos
+### 6. Evaluación final en train y test
 
-Compare los tres modelos:
+Una vez elegido el modelo final:
 
-1. Modelo usando solamente el tablero.
-2. Modelo usando tablero + cantidad de fichas.
-3. Modelo usando tablero + feature inventada.
+1. Entrene el modelo elegido usando todo el dataset de desarrollo.
+2. Evalúe el modelo sobre el dataset de desarrollo.
+3. Evalúe el modelo sobre el dataset de test.
 
-Debe informar las métricas en train y test para los tres casos.
+Informe las métricas finales en una tabla:
 
-Presente una tabla como la siguiente:
-
-| Modelo                       | MAE train | MAE test | RMSE train | RMSE test | R² train | R² test |
-| ---------------------------- | --------: | -------: | ---------: | --------: | -------: | ------: |
-| Tablero                      |           |          |            |           |          |         |
-| Tablero + cantidad de fichas |           |          |            |           |          |         |
-| Tablero + feature inventada  |           |          |            |           |          |         |
+| Dataset             | MAE | RMSE | R² |
+| ------------------- | --: | ---: | -: |
+| Train / development |     |      |    |
+| Test                |     |      |    |
 
 ---
 
-### 6. Visualización por cantidad de fichas
+### 7. Gráfico de valor real vs valor predicho
 
-Para cada uno de los tres modelos, construya un gráfico de barras apiladas sobre el conjunto de test.
+Para el modelo final elegido, haga un gráfico de `true vs predicted` tanto para desarrollo como para test.
+
+Debe realizar dos gráficos separados o un gráfico con ambos conjuntos claramente diferenciados:
+
+* Eje x: `winrate` real.
+* Eje y: `winrate` predicho por el modelo.
+
+Incluya una recta de referencia `y = x`, que representa la predicción perfecta.
+
+---
+
+### 8. Visualización por cantidad de fichas
+
+Para el modelo final elegido, construya un gráfico de barras apiladas sobre el conjunto de test.
 
 El gráfico debe permitir visualizar, para tableros con 0, 1, 2, ..., 16 fichas, cómo se distribuyen las predicciones del modelo en tres categorías:
 
@@ -293,12 +344,12 @@ Debe definir explícitamente qué umbrales usa para separar estas tres categorí
 Por ejemplo:
 
 ```python
-winrate < 0.3         -> beneficia a O
-0.3 <= winrate <= 0.7 -> parejo
-winrate > 0.7         -> beneficia a X
+winrate < 0.3          -> beneficia a O
+0.3 <= winrate <= 0.7  -> parejo
+winrate > 0.7          -> beneficia a X
 ```
 
-Para cada modelo, haga un gráfico de barras apiladas donde:
+Haga un gráfico de barras apiladas donde:
 
 * El eje x sea la cantidad de fichas en el tablero.
 * El eje y sea la cantidad de tableros.
