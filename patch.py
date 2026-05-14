@@ -60,10 +60,10 @@ def main():
         "Art Nouveau",
     ]
     patchSize = 64
-    scale = 4
-    offset = 16
-    stride = 16
-    inputDir = os.path.join(dataDir, "architecure")
+    scale = 2
+    offset = 8
+    stride = 8
+    inputDir = os.path.join(dataDir, "architecture")
     outputDir = os.path.join(dataDir, "patches")
     createPatchesData(inputDir, outputDir, categories, patchSize, scale, offset, stride, verbose=True)
 
