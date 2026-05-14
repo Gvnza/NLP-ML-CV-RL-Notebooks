@@ -36,6 +36,7 @@ Está permitido el uso de:
 - TQDM
 - Pytorch
 - Pytorch-lightning
+- Transformers
 - Tensorflow
 - Keras
 - Gensim
@@ -434,4 +435,120 @@ Para cada imagen:
 ---
 
 # Parte 4 Procesamiento de Lenguaje Natural: Arquitectura de las palabras
-TODO
+
+Una plataforma de alquileres recibió reseñas de clientes sobre los departamentos que visitaron o alquilaron. Algunas son muy buenas, otras no tanto. El objetivo de este ejercicio es clasificar automáticamente si una reseña es positiva o negativa usando herramientas de procesamiento de lenguaje natural (NLP).
+
+Para esto, vamos a comparar dos enfoques distintos:
+
+* Un modelo preentrenado BERT para análisis de sentimiento.
+* Un modelo basado en embeddings clásicos (Word2Vec) y centroides.
+
+---
+
+## Archivos de datos
+
+Los archivos provistos para esta parte son:
+
+* `data/reseñas/reseñas_train.csv`
+* `data/reseñas/reseñas_test.csv`
+
+Ambos archivos tienen las siguientes columnas:
+
+* `comentario`: el texto de la reseña.
+* `etiqueta`: `"positiva"` o `"negativa"`.
+
+---
+
+## 1. Clasificación con BERT
+
+Usaremos un modelo preentrenado para análisis de sentimientos multilingüe. Recomendamos:
+
+```python
+nlptown/bert-base-multilingual-uncased-sentiment
+```
+
+Este modelo devuelve una puntuación de 1 a 5 estrellas. Recomendamos tomar 4 y 5 estrellas como positivo, y 1, 2 y 3 estrellas como negativo.
+
+Código base sugerido:
+
+```python
+from transformers import pipeline
+
+clasificador = pipeline(
+    "sentiment-analysis",
+    model="nlptown/bert-base-multilingual-uncased-sentiment"
+)
+
+# Ejemplo:
+print(clasificador("el living del departamento era luminoso y cómodo")[0])
+```
+
+El `[0]` es para acceder al diccionario. Nos interesa la clave `"label"`.
+
+Notar que en este enfoque **no usamos el conjunto de entrenamiento**, ya que el modelo ya está entrenado.
+
+1. Aplique el modelo sobre los textos de `data/reseñas/reseñas_test.csv`.
+2. Calcule el accuracy. Puede usar:
+
+```python
+from sklearn.metrics import accuracy_score
+```
+
+---
+
+## 2. Clasificación con Word2Vec + Centroides
+
+Este segundo enfoque usa vectores de palabras preentrenados (Word2Vec) y un clasificador muy simple: se calcula el centroide de cada clase, es decir el promedio de vectores positivos y negativos, y se asigna a cada reseña la clase cuyo centroide esté más cerca.
+
+### Pasos sugeridos
+
+Cargue el modelo preentrenado:
+
+```python
+import gensim.downloader as api
+
+modelo_w2v = api.load("word2vec-google-news-300")
+```
+
+Convierta cada texto en un vector, con algo como:
+
+```python
+tokens = [w for w in texto.lower().split() if w in modelo_w2v]
+vector = np.mean([modelo_w2v[w] for w in tokens], axis=0)
+```
+
+Calcule los centroides del conjunto de entrenamiento.
+
+Para clasificar un nuevo texto, calcule la similitud coseno con ambos centroides. Para eso va a necesitar calcular:
+
+```python
+from sklearn.metrics.pairwise import cosine_similarity
+
+v = texto_a_vector(texto, modelo_w2v).reshape(1, -1)
+sim_pos = cosine_similarity(v, centroide_positiva.reshape(1, -1))[0][0]
+sim_neg = cosine_similarity(v, centroide_negativa.reshape(1, -1))[0][0]
+```
+
+Haga la predicción sobre las reseñas del test y calcule el accuracy.
+
+---
+
+## 3. Comparación final
+
+Muestre en pantalla ambos valores de accuracy y responda brevemente:
+
+1. ¿Cuál modelo funcionó mejor?
+2. ¿Por qué cree que pasa eso?
+3. ¿Qué ventajas tiene un modelo como BERT frente a Word2Vec en esta tarea?
+
+---
+
+## Librerías útiles
+
+* `torch`
+* `transformers`: para usar modelos preentrenados como BERT.
+* `gensim`: para cargar Word2Vec (`word2vec-google-news-300`).
+* `pandas`: para cargar y manejar los datasets.
+* `numpy` y `scikit-learn`: para vectores y métricas (`cosine_similarity`, `accuracy_score`).
+
+**Importante:** asegúrese de instalar `numpy<2.0` para evitar errores de compatibilidad con `gensim`.
