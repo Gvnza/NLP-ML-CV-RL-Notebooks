@@ -78,7 +78,7 @@ El objetivo de este ejercicio es modelar el problema como un **Proceso de Decisi
 
 ![Grafo de edificios conectados por tarifa especial](grafo.png)
 
-Grafo de edificios conectados por la tarifa especial, las flechas rojas indican que el colectivo es rojo. Ojo que algunas conexiones no están disponibles para todos los edificios.
+Grafo de edificios conectados por la tarifa especial. Ojo que algunas conexiones no están disponibles para todos los edificios.
 
 
 ---
