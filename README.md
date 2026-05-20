@@ -228,7 +228,7 @@ Deberá comparar tres formas de representar los datos.
 
 #### Modelo 1: Tablero
 
-Use solamente las 16 características que representan el estado de las celdas del tablero.
+Use solamente las 9 características que representan el estado de las celdas del tablero.
 
 ---
 
