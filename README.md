@@ -76,7 +76,7 @@ Nuestro recorrido comienza en **El Rulero**, desde donde queremos visitar otros 
 El objetivo de este ejercicio es modelar el problema como un **Proceso de Decisión de Markov** y encontrar una política óptima mediante **Value Iteration**.
 
 
-![Grafo de edificios conectados por tarifa especial](grafo.jpg)
+![Grafo de edificios conectados por tarifa especial](grafo.jpeg)
 
 Grafo de edificios conectados por la tarifa especial. Ojo que algunas conexiones no están disponibles para todos los edificios.
 
