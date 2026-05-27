@@ -137,8 +137,8 @@ gamma = 1
 tol = 1
 ```
 
-6. Grafique o imprima una tabla que muestre el valor óptimo de todos los estados.
-7. Grafique o imprima una tabla que muestre la política óptima de todos los estados.
+6. Grafique o imprima una tabla que muestre el valor óptimo para todos los estados dado que estamos en la Biblioteca Nacional con 5 fotos de la biblioteca.
+7. Grafique o imprima una tabla que muestre la política óptima de todos los estados dado que estamos en el rulero con 5 fotos del rulero.
 8. Responda brevemente:
 
    * ¿Cuál es la estrategia óptima si empezamos en El Rulero?
