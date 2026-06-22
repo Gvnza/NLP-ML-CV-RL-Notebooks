@@ -76,7 +76,7 @@ Nuestro recorrido comienza en **El Rulero**, desde donde queremos visitar otros 
 El objetivo de este ejercicio es modelar el problema como un **Proceso de Decisión de Markov** y encontrar una política óptima mediante **Value Iteration**.
 
 
-![Grafo de edificios conectados por tarifa especial](grafo.png)
+![Grafo de edificios conectados por tarifa especial](grafo.jpeg)
 
 Grafo de edificios conectados por la tarifa especial. Ojo que algunas conexiones no están disponibles para todos los edificios.
 
@@ -137,8 +137,8 @@ gamma = 1
 tol = 1
 ```
 
-6. Grafique o imprima una tabla que muestre el valor óptimo de todos los estados.
-7. Grafique o imprima una tabla que muestre la política óptima de todos los estados.
+6. Grafique o imprima una tabla que muestre el valor óptimo para todos los estados dado que estamos en la Biblioteca Nacional con 5 fotos de la biblioteca.
+7. Grafique o imprima una tabla que muestre la política óptima de todos los estados dado que estamos en el rulero con 5 fotos del rulero.
 8. Responda brevemente:
 
    * ¿Cuál es la estrategia óptima si empezamos en El Rulero?
@@ -228,7 +228,7 @@ Deberá comparar tres formas de representar los datos.
 
 #### Modelo 1: Tablero
 
-Use solamente las 16 características que representan el estado de las celdas del tablero.
+Use solamente las 9 características que representan el estado de las celdas del tablero.
 
 ---
 
